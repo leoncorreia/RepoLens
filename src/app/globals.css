@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 220 20% 98%;
+  --surface-muted: 220 14% 96%;
+  --ink: 222 47% 11%;
+  --ink-muted: 220 10% 40%;
+  --accent: 221 83% 53%;
+  --accent-foreground: 210 40% 98%;
+  --border: 220 13% 91%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: 222 47% 6%;
+    --surface-muted: 220 18% 10%;
+    --ink: 210 40% 98%;
+    --ink-muted: 220 12% 65%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 222 47% 6%;
+    --border: 220 14% 16%;
+  }
+}
+
+body {
+  @apply bg-surface text-ink antialiased;
+  background-image: radial-gradient(
+      1200px 600px at 10% -10%,
+      hsl(var(--accent) / 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 90% 0%,
+      hsl(280 70% 50% / 0.06),
+      transparent 55%
+    );
+  min-height: 100vh;
+}
