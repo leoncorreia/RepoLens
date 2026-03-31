@@ -25,7 +25,7 @@ There is **no user login**, **no GitHub OAuth**, and **no secrets in client code
 
 2. **Configure environment**
 
-   Copy `.env.example` to `.env.local` and fill in:
+   Create a `.env.local` file at the repo root and fill in:
 
    - `GMI_API_KEY` (or `KIMI_API_KEY` / `MOONSHOT_API_KEY`) from [Moonshot / KIMI](https://platform.moonshot.ai)
    - `HYDRADB_API_KEY` and `HYDRADB_TENANT_ID` from [HydraDB](https://hydradb.com)
@@ -56,7 +56,7 @@ There is **no user login**, **no GitHub OAuth**, and **no secrets in client code
 ## Deploy to Vercel
 
 1. Push this repository to GitHub and import the project in [Vercel](https://vercel.com).
-2. Add environment variables in the Vercel project settings (same names as `.env.example`).
+2. Add environment variables in the Vercel project settings (same names as your `.env.local`).
 3. After deploy, run ingestion once from a trusted environment:
    - Option A (recommended): run `npm run ingest analytics-projects` with production env vars so chunks are written into the production Hydra tenant.
    - Option B: call `POST /api/ingest` on the deployed URL with `Authorization: Bearer <INGEST_SECRET>`.
